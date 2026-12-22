@@ -1,0 +1,10 @@
+iklan-apple
+Karya asli di repositori ini berlisensi Apache License 2.0 (lihat LICENSE).
+
+Komponen pihak ketiga:
+- template/_cdp.mjs berasal dari motionmaxxing, karya Tejas Makwana,
+  https://github.com/Tejashmakwana/motionmaxxing, Apache License 2.0.
+- three.js r186 (template/vendor/), Copyright 2010-2026 three.js authors, MIT.
+  Teks lengkap: template/vendor/three.LICENSE
+- Inter (template/fonts/InterVariable.woff2), The Inter Project Authors,
+  SIL Open Font License 1.1. Teks lengkap: template/fonts/OFL.txt

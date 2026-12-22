@@ -1,0 +1,10 @@
+template/audio/*
+!template/audio/.gitkeep
+template/stills/
+template/look/
+template/events.json
+template/*.mp4
+template/*.mp4.events.json
+template/p?.txt
+template/l.txt
+template/sheet.jpg

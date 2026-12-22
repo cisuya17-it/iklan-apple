@@ -1,0 +1,4 @@
+// peak (dB) of every typed key in the finished mix, high-passed at 200 Hz
+import fs from 'node:fs'; import { execFileSync } from 'node:child_process'; const f = process.argv[2], b = execFileSync('ffmpeg', ['-loglevel', 'error', '-t', '7', '-i', f, '-af', 'highpass=f=200', '-ac', '1', '-ar', '48000', '-f', 'f32le', '-'], { maxBuffer: 1e8 }), x = new Float32Array(b.buffer, b.byteOffset, b.length >> 2);
+const p = JSON.parse(fs.readFileSync('events.json')).filter(e => e.type == 'key').map(e => { let m = 0; for (let i = Math.round(e.t * 48000); i < (e.t + .03) * 48000; i++) m = Math.max(m, Math.abs(x[i])); return 20 * Math.log10(m); });
+const s = p.slice().sort((a, b) => a - b), av = q => (q.reduce((a, b) => a + b) / q.length).toFixed(1); console.log(f, 'keys', p.length, 'min', s[0].toFixed(1), 'max', s.at(-1).toFixed(1), '| line averages', av(p.slice(0, 19)), av(p.slice(19, 48)), av(p.slice(48)));

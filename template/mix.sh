@@ -1,0 +1,2 @@
+# Pembuka (0-5,7 dtk) memakai gain tetap; loudnorm dinamis membuat ketikan awal keras lalu mengecil.
+cd "$(dirname "$0")"; node sound.mjs && ffmpeg -y -loglevel error -i audio/raw.wav -filter_complex "[0]asplit[a][b];[a]volume=${G:-5}dB,aresample=48000,volume='if(lt(t,5.75),1,max(0,1-(t-5.75)/0.45))':eval=frame[o];[b]loudnorm=I=-14.5:TP=-1.5:LRA=14,aresample=48000,alimiter=limit=0.8:level=0,volume='if(lt(t,5.75),0,min(1,(t-5.75)/1.6))':eval=frame[m];[o][m]amix=2:normalize=0" -ar 48000 audio/mix.wav
